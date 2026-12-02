@@ -1,5 +1,5 @@
 (() => {
-  const cards = Array.from(document.querySelectorAll(".moments-card"));
+  const cards = Array.from(document.querySelectorAll('.moments-grid button[aria-haspopup="dialog"]'));
   const lightbox = document.querySelector("#moments-lightbox");
   const image = lightbox.querySelector("img");
   const caption = lightbox.querySelector("figcaption");
@@ -19,6 +19,19 @@
       opener = card;
       showPhoto(index);
       lightbox.showModal();
+    });
+  });
+
+  document.querySelectorAll(".moments-card__flip").forEach((button) => {
+    const card = button.closest(".moments-card");
+    const photo = card.querySelector(".moments-card__photo");
+    const back = document.getElementById(button.getAttribute("aria-controls"));
+
+    button.addEventListener("click", () => {
+      const flipped = card.classList.toggle("is-flipped");
+      button.setAttribute("aria-expanded", String(flipped));
+      photo.inert = flipped;
+      back.inert = !flipped;
     });
   });
 
