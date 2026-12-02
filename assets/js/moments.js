@@ -26,10 +26,14 @@
     const card = button.closest(".moments-card");
     const photo = card.querySelector(".moments-card__photo");
     const back = document.getElementById(button.getAttribute("aria-controls"));
+    const title = photo.querySelector("span").textContent;
 
     button.addEventListener("click", () => {
       const flipped = card.classList.toggle("is-flipped");
+      const action = flipped ? "Close details" : "View details";
       button.setAttribute("aria-expanded", String(flipped));
+      button.setAttribute("aria-label", `${action} for ${title}`);
+      button.title = action;
       photo.inert = flipped;
       back.inert = !flipped;
     });
