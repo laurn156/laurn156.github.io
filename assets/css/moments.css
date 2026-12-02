@@ -19,8 +19,8 @@
 }
 
 .moments-card {
+  position: relative;
   min-width: 0;
-  padding: 0.65rem;
   border: 1px solid var(--global-border-color);
   border-radius: 11px;
   background: var(--global-surface-color);
@@ -29,8 +29,96 @@
   font-size: 0.95rem;
   font-weight: 600;
   text-align: left;
-  cursor: pointer;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  display: grid;
+  perspective: 1000px;
+}
+
+.moments-card__faces {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  transform-style: preserve-3d;
+  transition: transform 500ms ease;
+}
+
+.moments-card.is-flipped .moments-card__faces {
+  transform: rotateY(180deg);
+}
+
+.moments-card__photo,
+.moments-card__back {
+  backface-visibility: hidden;
+  border-radius: inherit;
+}
+
+.moments-card__photo {
+  min-width: 0;
+  padding: 0.65rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.moments-card__back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 46px 0.85rem 0.65rem;
+  overflow: auto;
+  transform: rotateY(180deg);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.moments-card__back > div {
+  margin-block: auto;
+}
+
+.moments-card__back p {
+  margin: 0;
+  font: inherit;
+}
+
+.moments-card__back a {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: var(--global-accent-color);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.moments-card__flip {
+  position: absolute;
+  z-index: 1;
+  inset: 3px 3px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--global-accent-color);
+  cursor: pointer;
+}
+
+.moments-card__flip svg {
+  box-sizing: content-box;
+  padding: 5px;
+  border: 1px solid var(--global-border-color);
+  border-radius: 7px;
+  background: var(--global-surface-color);
+}
+
+.moments-card__flip:hover svg {
+  border-color: var(--global-accent-color);
 }
 
 .moments-card img {
@@ -45,12 +133,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .moments-card {
+  .moments-card,
+  .moments-card__faces {
     transition: none;
   }
 }
 
-.moments-card:focus-visible,
+.moments-card__photo:focus-visible,
+.moments-card__flip:focus-visible,
+.moments-card__back a:focus-visible,
 #moments-lightbox button:focus-visible {
   outline: 2px solid var(--global-accent-color);
   outline-offset: 3px;
