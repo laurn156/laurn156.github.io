@@ -282,6 +282,13 @@ html:not([data-theme="dark"]) .moments-lightbox__content {
   }
 }
 
+@media (37.5em < width <= 42em) {
+  .moments-card__back {
+    padding-inline: 0.65rem;
+    font-size: 0.75rem;
+  }
+}
+
 @media (max-width: 37.5em) {
   .moments-grid {
     grid-template-columns: 1fr;
