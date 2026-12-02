@@ -1,7 +1,13 @@
-# Upload photos to images/moments/ and add an image path and title for each.
+# Add an image path and title for each photo. Description and link are optional.
 - image: /images/moments/ksu-ai-hackathon.jpg
   title: KSU AI Hackathon
+  description: Developed Nest Life, a KSU-inspired campus life simulation game that combines AI with physical interactions through Arduino-based sensors. Won first place in the IEEE Computer Society AI Game Sprint track.
+  link:
+    label: View LinkedIn Announcement ↗
+    url: https://lnkd.in/p/ezcPPYd2
 - image: /images/moments/swe26.jpg
   title: WE26 Conference
+  description: Attended WE26, the Society of Women Engineers' annual conference, held in Boston, Massachusetts, with sponsorship from KSU's SWE chapter. Had the opportunity to connect with fellow engineers, attend professional development sessions, and explore different areas of the engineering industry.
 - image: /images/moments/ksu-research-symposium.jpg
   title: KSU Symposium of Student Scholars
+  description: Presented my undergraduate research at KSU's 2024 Symposium of Student Scholars, marking my first experience presenting at a research symposium.
