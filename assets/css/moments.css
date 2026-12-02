@@ -111,14 +111,26 @@
 
 .moments-card__flip svg {
   box-sizing: content-box;
-  padding: 5px;
+  padding: 4px;
   border: 1px solid var(--global-border-color);
   border-radius: 7px;
   background: var(--global-surface-color);
 }
 
+.moments-card__flip[aria-expanded="false"] .moments-card__close-icon,
+.moments-card__flip[aria-expanded="true"] .moments-card__info-icon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moments-card__flip svg {
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+}
+
 .moments-card__flip:hover svg {
   border-color: var(--global-accent-color);
+  background: var(--global-accent-soft-color);
 }
 
 .moments-card img {
