@@ -1,7 +1,7 @@
 # Add an image path and title for each photo. Description and link are optional.
 - image: /images/moments/ksu-ai-hackathon.jpg
   title: KSU AI Hackathon
-  description: Developed Nest Life, a KSU-inspired campus life simulation game that combines AI with physical interactions through Arduino-based sensors. Won first place in the IEEE Computer Society AI Game Sprint track.
+  description: Developed Nest Life, a KSU-inspired campus life simulation game that combines AI with physical interactions using an ELEGOO kit. Won first place in the IEEE Computer Society AI Game Sprint track.
   link:
     label: View LinkedIn Announcement ↗
     url: https://lnkd.in/p/ezcPPYd2
