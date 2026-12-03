@@ -49,6 +49,24 @@ author_profile: false
   .copilot th:first-child { width: 39%; text-align: left; }
   .copilot .rag-result { background: var(--global-accent-soft-color); }
   .copilot .results-note { margin: 0.8rem 0 0.4rem; }
+  .copilot .report-link { margin: 0.55rem 0 0; font-size: 0.85em; }
+  .copilot .report-link a { color: var(--global-accent-color); }
+  .copilot .citation-quality { display: block; margin: 1rem 0 0; }
+  .copilot .citation-quality h3 { margin: 0 0 0.25rem; }
+  .copilot .citation-quality p { margin: 0 0 0.45rem; }
+  .copilot .citation-bar {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    height: 0.6rem;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .copilot .citation-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.45rem 0 0; padding: 0; list-style: none; font-size: 0.8em; }
+  .copilot .citation-legend li { display: flex; align-items: baseline; gap: 0.35rem; }
+  .copilot .citation-legend li::before { content: ""; width: 0.55rem; height: 0.55rem; flex: none; border-radius: 2px; }
+  .copilot .citation-bar span:first-child, .copilot .citation-legend li:first-child::before { background: var(--global-accent-color); }
+  .copilot .citation-bar span:last-child, .copilot .citation-legend li:nth-child(2)::before { background: #ba9556; }
+  .copilot .citation-legend li:last-child::before { border: 1px solid var(--global-border-color); }
   .copilot .limitations h3 { margin: 0.85rem 0 0.25rem; font-size: 1em; }
   .copilot .contributions dl { border-left: 2px solid var(--global-border-color); padding-left: 0.8rem; }
   @media (max-width: 52em) {
@@ -68,7 +86,7 @@ author_profile: false
     <h1>Compliance Copilot</h1>
     <p>An LLM-based tool for reviewing software requirements against NASA engineering standards.</p>
     <ul class="tags" aria-label="Technologies">
-      <li>Python</li><li>RAG</li><li>Gemini</li><li>ChromaDB</li><li>Pydantic</li>
+      <li>Python</li><li>RAG</li><li>LangChain</li><li>Gemini</li><li>ChromaDB</li><li>Pydantic</li><li>Sentence Transformers</li>
     </ul>
   </header>
 
@@ -84,7 +102,7 @@ author_profile: false
 
   <section aria-labelledby="copilot-method">
     <h2 id="copilot-method">Methodology</h2>
-    <p>Our team evaluated three approaches using NASA NPR 7150.2D, the Software Engineering Handbook, and a sample spacecraft software requirements specification.</p>
+    <p>Our team evaluated three approaches using NASA NPR 7150.2D, the Software Engineering Handbook, and the Starhawk SRS, a fictional spacecraft software requirements specification containing intentionally introduced defects.</p>
     <dl class="approaches">
       <div><dt>Keyword Baseline</dt><dd>TF-IDF retrieval and keyword-based rules to identify potential requirements issues.</dd></div>
       <div><dt>RAG Pipeline</dt><dd>Uses retrieval-augmented generation (RAG) to identify relevant NASA clauses and provide Gemini with supporting context for evaluating requirements.</dd></div>
@@ -166,16 +184,17 @@ author_profile: false
     <h2 id="copilot-example">Example Output</h2>
     <div class="report">
       <div class="report-header">
-        <h3>SFMC-REQ-015</h3>
+        <h3>SFMC-REQ-007</h3>
         <span class="status">NEEDS REVIEW</span>
       </div>
       <dl>
-        <div><dt>Original Requirement</dt><dd>“The SFMC shall never permit the pilot to fire a weapon at a friendly spacecraft.”</dd></div>
-        <div><dt>Identified Issue</dt><dd><strong class="muted">Undefined term · Major severity</strong><br>The term “friendly spacecraft” is not defined in the requirements document.</dd></div>
-        <div><dt>Supporting Evidence</dt><dd><ul><li>SRS Section 11, Open Item 10</li><li>NASA SWE Handbook 5.09, §3.2.1</li></ul></dd></div>
-        <div><dt>Recommendation</dt><dd>Define the criteria used to classify a spacecraft as friendly.</dd></div>
+        <div><dt>Original Requirement</dt><dd>“The SFMC shall continuously monitor the status of the spacecraft's main engines.”</dd></div>
+        <div><dt>Identified Issue</dt><dd><strong class="muted">Vague criterion · Major severity</strong><br>The monitoring frequency is unspecified, making the requirement difficult to verify through testing.</dd></div>
+        <div><dt>Supporting Evidence</dt><dd><ul><li>SRS Section 3.2 — “continuously monitor”</li><li>NASA SWE Handbook 5.09, §3.2.1 and §3.2.1.5</li></ul></dd></div>
+        <div><dt>Recommendation</dt><dd>Define a measurable sampling rate or maximum monitoring interval.</dd></div>
       </dl>
     </div>
+    <p class="report-link"><a href="https://github.com/Break-Through-Tech/Aerospace-1B-compliance-copilot/blob/main/data/report.md" target="_blank" rel="noopener noreferrer">View Full Report</a></p>
   </section>
 
   <section aria-labelledby="copilot-results">
@@ -194,6 +213,18 @@ author_profile: false
       <li><strong>100%</strong> Citations reference existing NASA clauses</li>
     </ul>
     <p class="results-note">The RAG pipeline provided a better balance of performance and computational efficiency, typically requiring one model call per requirement compared with the tool-calling agent's average of 4.5.</p>
+    <figure class="citation-quality">
+      <figcaption>
+        <h3>Citation Quality</h3>
+        <p class="muted">Manual evaluation of 20 sampled citations.</p>
+      </figcaption>
+      <div class="citation-bar" aria-hidden="true"><span></span><span></span></div>
+      <ul class="citation-legend" aria-label="Citation quality breakdown">
+        <li><span><strong>70% (14/20)</strong> — Fully supported the finding</span></li>
+        <li><span><strong>30% (6/20)</strong> — Partially supported the finding</span></li>
+        <li><span><strong>0% (0/20)</strong> — Did not support the finding</span></li>
+      </ul>
+    </figure>
     <div class="limitations muted">
       <h3>Limitations</h3>
       <p>The evaluation used a small test set and a primarily team-developed answer key. A citation can point to a real clause and still fail to support a finding. The tool supports engineering review, and engineers still assess the findings.</p>
@@ -203,9 +234,9 @@ author_profile: false
   <section class="contributions" aria-labelledby="copilot-contributions">
     <h2 id="copilot-contributions">My Contributions</h2>
     <dl>
-      <div><dt>Clause Filtering</dt><dd>Filtered 309 NASA clauses down to 62 applicable to software requirements documents.</dd></div>
-      <div><dt>Structured Output &amp; Validation</dt><dd>Developed a structured output schema and validation checks to ensure supporting quotations appear in the source document and cited NASA clause IDs are valid and available to the model.</dd></div>
-      <div><dt>Compliance Reporting</dt><dd>Contributed to generating structured, full-document compliance reports.</dd></div>
+      <div><dt>Data Preparation &amp; Filtering</dt><dd>Filtered 309 NASA clauses down to 62 applicable to software requirements analysis, excluding clauses related to development processes that could not be assessed from an SRS.</dd></div>
+      <div><dt>Structured Output &amp; Validation</dt><dd>Developed Pydantic schemas and automated validation checks to enforce structured outputs, verify source quotations, and validate citations against the 62 eligible NASA clauses.</dd></div>
+      <div><dt>Full-Document Analysis</dt><dd>Extended the compliance report to include requirement relationships, document-level findings, and NASA software engineering requirement coverage.</dd></div>
     </dl>
   </section>
 
