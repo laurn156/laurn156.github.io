@@ -768,3 +768,46 @@ html:not([data-theme="dark"]) .project-grid .archive__item:has(.archive__item-ti
 .involvement-item p:last-child {
   margin-bottom: 0;
 }
+
+.involvement-item .involvement-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.involvement-resources li {
+  max-width: 100%;
+  margin: 0;
+}
+
+.involvement-resources a,
+.involvement-resource-pending {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 8px;
+  color: var(--global-text-color);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.involvement-resources a:hover,
+.involvement-resources a:focus-visible {
+  border-color: var(--global-accent-color);
+  background: var(--global-accent-soft-color);
+}
+
+.involvement-resources i {
+  color: var(--global-accent-color);
+}
+
+.involvement-resources small {
+  display: block;
+  color: var(--global-text-color-light);
+  font-size: 0.9em;
+}
