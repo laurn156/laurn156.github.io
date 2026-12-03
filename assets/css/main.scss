@@ -770,8 +770,8 @@ html:not([data-theme="dark"]) .project-grid .archive__item:has(.archive__item-ti
 }
 
 .involvement-item .involvement-resources {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.55rem;
   margin: 0.85rem 0 0;
   padding: 0;
@@ -779,16 +779,18 @@ html:not([data-theme="dark"]) .project-grid .archive__item:has(.archive__item-ti
 }
 
 .involvement-resources li {
-  max-width: 100%;
+  display: grid;
+  min-width: 0;
   margin: 0;
 }
 
 .involvement-resources a,
 .involvement-resource-pending {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.45rem 0.65rem;
+  padding: 0.65rem;
   border: 1px solid var(--global-border-color);
   border-radius: 8px;
   color: var(--global-text-color);
@@ -802,12 +804,18 @@ html:not([data-theme="dark"]) .project-grid .archive__item:has(.archive__item-ti
   background: var(--global-accent-soft-color);
 }
 
-.involvement-resources i {
+.involvement-resources i,
+.involvement-resources svg,
+.involvement-resource-arrow {
   color: var(--global-accent-color);
 }
 
-.involvement-resources small {
-  display: block;
-  color: var(--global-text-color-light);
-  font-size: 0.9em;
+.involvement-resources strong {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 40em) {
+  .involvement-item .involvement-resources {
+    grid-template-columns: 1fr;
+  }
 }
