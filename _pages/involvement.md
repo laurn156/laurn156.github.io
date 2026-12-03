@@ -17,11 +17,11 @@ author_profile: false
         </a>
       </li>
       <li>
-        <span class="involvement-resource-pending" title="Coming soon">
+        <a href="{{ '/involvement/compliance-copilot/' | relative_url }}">
           <i class="fas fa-file-alt" aria-hidden="true"></i>
-          <span class="involvement-resource-arrow" aria-hidden="true">↗</span>
-          <strong>Project Overview</strong><span class="sr-only"> (coming soon)</span>
-        </span>
+          <span class="involvement-resource-arrow" aria-hidden="true">→</span>
+          <strong>Project Overview</strong>
+        </a>
       </li>
       <li>
         <a href="https://mycredentials.ecornell.cornell.edu/credential/YtrVfNZYJW" target="_blank" rel="noopener noreferrer">

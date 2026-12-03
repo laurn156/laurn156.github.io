@@ -1,0 +1,157 @@
+---
+title: "Compliance Copilot"
+permalink: /involvement/compliance-copilot/
+layout: default
+author_profile: false
+---
+
+<style>
+  #main.copilot { width: 100%; max-width: 55rem; margin-inline: auto; padding: 1.5rem 1rem 2rem; }
+  .copilot .eyebrow, .copilot .back, .copilot dt { color: var(--global-accent-color); }
+  .copilot .eyebrow { margin: 1.4rem 0 0.5rem; font-size: 0.76em; font-weight: 700; letter-spacing: 0.06em; }
+  .copilot h1 { margin: 0 0 0.55rem; }
+  .copilot section { border-top: 1px solid var(--global-border-color); margin-top: 1.6rem; padding-top: 1.2rem; }
+  .copilot h2, .copilot h3 { margin: 0 0 0.6rem; }
+  .copilot .tags, .copilot .stats { display: flex; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
+  .copilot .tags { flex-wrap: wrap; }
+  .copilot .tags li, .copilot .status { border: 1px solid var(--global-border-color); border-radius: 6px; padding: 0.2rem 0.5rem; font-size: 0.78em; }
+  .copilot .stats li { flex: 1; min-width: 0; border-left: 2px solid var(--global-accent-color); padding-left: 0.55rem; font-size: 0.83em; }
+  .copilot .stats strong { display: block; font-size: 1.45em; }
+  .copilot dl { display: grid; gap: 0.8rem; margin: 0 0 1.2rem; }
+  .copilot dd { margin: 0; }
+  .copilot .approaches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .copilot .pipeline { display: block; width: 100%; max-width: 24rem; height: auto; margin: 0 auto; }
+  .copilot .pipeline rect { fill: var(--global-surface-color); stroke: var(--global-border-color); }
+  .copilot .pipeline text { fill: var(--global-text-color); font-size: 15px; text-anchor: middle; }
+  .copilot .pipeline .heading { font-size: 17px; font-weight: 700; }
+  .copilot .pipeline .connector { fill: none; stroke: var(--global-accent-color); stroke-width: 1.5; marker-end: url(#copilot-arrow); }
+  .copilot .pipeline marker path { fill: var(--global-accent-color); }
+  .copilot .report { background: var(--global-surface-color); border: 1px solid var(--global-border-color); border-radius: 10px; padding: 1rem; }
+  .copilot .report dl { margin: 0.8rem 0 0; }
+  .copilot .report dd > :last-child, .copilot .credits p:last-child { margin-bottom: 0; }
+  .copilot .status { display: inline-block; background: var(--global-accent-soft-color); color: var(--global-accent-color); font-weight: 700; }
+  .copilot .muted { color: var(--global-text-color-light); font-size: 0.85em; }
+  .copilot table { display: table; width: 100%; table-layout: fixed; font-size: 0.86em; }
+  .copilot th, .copilot td { padding: 0.45rem 0.25rem; text-align: right; overflow-wrap: anywhere; }
+  .copilot th:first-child { width: 39%; text-align: left; }
+  .copilot .results-note { margin: 0.8rem 0 0.4rem; }
+  @media (max-width: 40em) {
+    .copilot .approaches { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main id="main" class="copilot">
+  <header>
+    <a class="back" href="{{ '/involvement/' | relative_url }}">← Back to Involvement</a>
+    <p class="eyebrow">BREAK THROUGH TECH AI STUDIO · AEROSPACE 1B</p>
+    <h1>Compliance Copilot</h1>
+    <p>An LLM-based tool for reviewing software requirements against NASA engineering standards.</p>
+    <ul class="tags" aria-label="Technologies">
+      <li>Python</li><li>RAG</li><li>Gemini</li><li>ChromaDB</li><li>Pydantic</li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="copilot-overview">
+    <h2 id="copilot-overview">Project Overview</h2>
+    <p>Reviewing software requirements against NASA engineering standards is a time-consuming process that relies on experienced engineers. Our team developed an AI-assisted tool that retrieves relevant NASA guidance, identifies potential issues, and provides supporting evidence for engineers to review.</p>
+    <ul class="stats">
+      <li><strong>309</strong> NASA clauses collected</li>
+      <li><strong>54</strong> Requirements evaluated</li>
+      <li><strong>3</strong> Approaches compared</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="copilot-method">
+    <h2 id="copilot-method">Methodology</h2>
+    <p>Our team evaluated three approaches using NASA NPR 7150.2D, the Software Engineering Handbook, and a sample spacecraft software requirements specification.</p>
+    <dl class="approaches">
+      <div><dt>Keyword Baseline</dt><dd>TF-IDF retrieval and keyword-based rules to identify potential requirements issues.</dd></div>
+      <div><dt>Retrieval-Augmented Generation (RAG)</dt><dd>Retrieves relevant NASA clauses and uses Gemini to evaluate requirements against the retrieved guidance.</dd></div>
+      <div><dt>Tool-Calling Agent</dt><dd>Allows Gemini to dynamically retrieve clauses, evaluate requirements, and document identified gaps.</dd></div>
+    </dl>
+    <h3>RAG Pipeline</h3>
+    <svg class="pipeline" viewBox="0 0 420 540" role="img" aria-labelledby="copilot-pipeline-title copilot-pipeline-desc">
+      <title id="copilot-pipeline-title">RAG workflow</title>
+      <desc id="copilot-pipeline-desc">Filter 309 NASA clauses to 62, embed them with MiniLM, and store them in ChromaDB. The Software Requirements Specification feeds retrieval from the clause store. Gemini evaluates the requirement in context with the top five relevant clauses and three general writing rules. Structured schema, source quotations, and citations are checked before producing JSON and Markdown reports.</desc>
+      <defs><marker id="copilot-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker></defs>
+      <rect x="10" y="6" width="190" height="66" rx="8"/>
+      <text class="heading" x="105" y="33">NASA standards</text>
+      <text x="105" y="54">309 → 62 clauses</text>
+      <rect x="10" y="96" width="190" height="66" rx="8"/>
+      <text class="heading" x="105" y="123">Embed and store</text>
+      <text x="105" y="144">MiniLM · ChromaDB</text>
+      <rect x="220" y="96" width="190" height="66" rx="8"/>
+      <text class="heading" x="315" y="117">Input</text>
+      <text x="315" y="136">Software Requirements</text>
+      <text x="315" y="153">Specification (SRS)</text>
+      <rect x="10" y="192" width="400" height="66" rx="8"/>
+      <text class="heading" x="210" y="219">Clause retrieval</text>
+      <text x="210" y="241">Top 5 relevant clauses + 3 general writing rules</text>
+      <rect x="10" y="282" width="400" height="66" rx="8"/>
+      <text class="heading" x="210" y="309">Gemini evaluation</text>
+      <text x="210" y="331">Retrieved guidance + requirement context</text>
+      <rect x="10" y="372" width="400" height="66" rx="8"/>
+      <text class="heading" x="210" y="399">Validation</text>
+      <text x="210" y="421">Structured schema · source quotes · citations</text>
+      <rect x="10" y="462" width="400" height="66" rx="8"/>
+      <text class="heading" x="210" y="489">Output</text>
+      <text x="210" y="511">JSON and Markdown compliance reports</text>
+      <path class="connector" d="M105 72v23"/>
+      <path class="connector" d="M105 162v29"/>
+      <path class="connector" d="M315 162v29"/>
+      <path class="connector" d="M210 258v23"/>
+      <path class="connector" d="M210 348v23"/>
+      <path class="connector" d="M210 438v23"/>
+    </svg>
+  </section>
+
+  <section aria-labelledby="copilot-contributions">
+    <h2 id="copilot-contributions">My Contributions</h2>
+    <dl>
+      <div><dt>Clause Filtering</dt><dd>Filtered 309 NASA clauses down to 62 applicable to software requirements documents.</dd></div>
+      <div><dt>Structured Output &amp; Validation</dt><dd>Developed a structured output schema and validation checks to ensure supporting quotations appear in the source document and cited NASA clause IDs are valid and available to the model.</dd></div>
+      <div><dt>Compliance Reporting</dt><dd>Contributed to generating structured, full-document compliance reports.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="copilot-example">
+    <h2 id="copilot-example">Example Output</h2>
+    <div class="report">
+      <h3>SFMC-REQ-015</h3>
+      <span class="status">NEEDS REVIEW</span>
+      <dl>
+        <div><dt>Original Requirement</dt><dd>“The SFMC shall never permit the pilot to fire a weapon at a friendly spacecraft.”</dd></div>
+        <div><dt>Identified Issue</dt><dd><strong class="muted">Undefined term · Major severity</strong><br>The term “friendly spacecraft” is not defined in the requirements document.</dd></div>
+        <div><dt>Supporting Evidence</dt><dd><ul><li>SRS Section 11, Open Item 10</li><li>NASA SWE Handbook 5.09, §3.2.1</li></ul></dd></div>
+        <div><dt>Recommendation</dt><dd>Define the criteria used to classify a spacecraft as friendly.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="copilot-results">
+    <h2 id="copilot-results">Results</h2>
+    <p id="copilot-holdout">Evaluation on 16 holdout requirements not used for tuning.</p>
+    <table aria-describedby="copilot-holdout">
+      <thead><tr><th scope="col">Approach</th><th scope="col">Verdict Matches</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Keyword Baseline</th><td>15/16</td><td>100%</td><td>88%</td></tr>
+        <tr><th scope="row">RAG Pipeline</th><td>15/16</td><td>89%</td><td>100%</td></tr>
+        <tr><th scope="row">Tool-Calling Agent</th><td>13/16</td><td>73%</td><td>100%</td></tr>
+      </tbody>
+    </table>
+    <ul class="stats">
+      <li><strong>100%</strong> RAG recall on holdout requirements</li>
+      <li><strong>100%</strong> Citations reference existing NASA clauses</li>
+    </ul>
+    <p class="results-note">The RAG pipeline provided a better balance of performance and computational efficiency than the tool-calling agent, which averaged 4.5 model calls per requirement.</p>
+    <p class="muted"><strong>Limitations.</strong> The evaluation used a small test set and a primarily team-developed answer key. A citation can point to a real clause and still fail to support a finding. The tool supports engineering review, and engineers still assess the findings.</p>
+  </section>
+
+  <section class="credits muted" aria-labelledby="copilot-credits">
+    <h2 id="copilot-credits">Team &amp; Acknowledgments</h2>
+    <p>Developed by the six-person Aerospace 1B team through Break Through Tech AI Studio.</p>
+    <p><strong>Team:</strong> Max Hu, Sonya Popov, Lauren Nunez, Nima Sherpa, Victor Silva, and Erick Jacomes.<br>
+       <strong>Challenge Advisor:</strong> Mark Thiessen (NASA)<br>
+       <strong>AI Studio Coach:</strong> Sai Duddu</p>
+  </section>
+</main>
