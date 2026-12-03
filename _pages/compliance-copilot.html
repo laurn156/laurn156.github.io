@@ -87,10 +87,10 @@ author_profile: false
     <p>Our team evaluated three approaches using NASA NPR 7150.2D, the Software Engineering Handbook, and a sample spacecraft software requirements specification.</p>
     <dl class="approaches">
       <div><dt>Keyword Baseline</dt><dd>TF-IDF retrieval and keyword-based rules to identify potential requirements issues.</dd></div>
-      <div><dt>RAG Pipeline</dt><dd>Retrieval-augmented generation retrieves relevant NASA clauses and uses Gemini to evaluate requirements against that guidance.</dd></div>
+      <div><dt>RAG Pipeline</dt><dd>Uses retrieval-augmented generation (RAG) to identify relevant NASA clauses and provide Gemini with supporting context for evaluating requirements.</dd></div>
       <div><dt>Tool-Calling Agent</dt><dd>Allows Gemini to dynamically retrieve clauses, evaluate requirements, and document identified gaps.</dd></div>
     </dl>
-    <h3>RAG Pipeline</h3>
+    <h3>System Architecture</h3>
     <svg class="pipeline pipeline--horizontal" viewBox="0 0 940 182" role="img" aria-labelledby="copilot-pipeline-wide-title copilot-pipeline-desc">
       <title id="copilot-pipeline-wide-title">RAG workflow</title>
       <defs><marker id="copilot-arrow-wide" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker></defs>
@@ -193,7 +193,7 @@ author_profile: false
       <li><strong>100%</strong> RAG recall on holdout requirements</li>
       <li><strong>100%</strong> Citations reference existing NASA clauses</li>
     </ul>
-    <p class="results-note">The RAG pipeline provided a better balance of performance and computational efficiency than the tool-calling agent, which averaged 4.5 model calls per requirement.</p>
+    <p class="results-note">The RAG pipeline provided a better balance of performance and computational efficiency, typically requiring one model call per requirement compared with the tool-calling agent's average of 4.5.</p>
     <div class="limitations muted">
       <h3>Limitations</h3>
       <p>The evaluation used a small test set and a primarily team-developed answer key. A citation can point to a real clause and still fail to support a finding. The tool supports engineering review, and engineers still assess the findings.</p>
