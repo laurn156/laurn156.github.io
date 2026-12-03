@@ -24,14 +24,14 @@ author_profile: false
         </span>
       </li>
       <li>
-        <span class="involvement-resource-pending" title="Coming soon">
+        <a href="https://mycredentials.ecornell.cornell.edu/credential/YtrVfNZYJW" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="8" r="5"/>
             <path d="m8.5 11.6-1.5 9 5-3 5 3-1.5-9"/>
           </svg>
           <span class="involvement-resource-arrow" aria-hidden="true">↗</span>
-          <strong>eCornell Certificate</strong><span class="sr-only"> (coming soon)</span>
-        </span>
+          <strong>eCornell Certificate</strong>
+        </a>
       </li>
     </ul>
   </article>
