@@ -184,14 +184,22 @@ author_profile: false
     <h2 id="copilot-example">Example Output</h2>
     <div class="report">
       <div class="report-header">
-        <h3>SFMC-REQ-007</h3>
+        <h3>SFMC-REQ-004</h3>
         <span class="status">NEEDS REVIEW</span>
       </div>
       <dl>
-        <div><dt>Original Requirement</dt><dd>“The SFMC shall continuously monitor the status of the spacecraft's main engines.”</dd></div>
-        <div><dt>Identified Issue</dt><dd><strong class="muted">Vague criterion · Major severity</strong><br>The monitoring frequency is unspecified, making the requirement difficult to verify through testing.</dd></div>
-        <div><dt>Supporting Evidence</dt><dd><ul><li>SRS Section 3.2 — “continuously monitor”</li><li>NASA SWE Handbook 5.09, §3.2.1 and §3.2.1.5</li></ul></dd></div>
-        <div><dt>Recommendation</dt><dd>Define a measurable sampling rate or maximum monitoring interval.</dd></div>
+        <div><dt>Original Requirement</dt><dd>“When the pilot selects a destination, the SFMC shall calculate a safe and efficient route to the destination.”</dd></div>
+        <div>
+          <dt>Identified Issues</dt>
+          <dd>
+            <ul>
+              <li><strong class="muted">Vague criterion · Major severity:</strong> Route efficiency has no measurable performance criteria.</li>
+              <li><strong class="muted">Undefined term · Major severity:</strong> The conditions that make a route safe are not defined.</li>
+            </ul>
+          </dd>
+        </div>
+        <div><dt>Supporting Evidence</dt><dd><ul><li>SRS §3.1 and §11, Open Item 1</li><li>NASA-HDBK-2203-5.09, §7.1, §3.2.1 and §3.2.1.6</li></ul></dd></div>
+        <div><dt>Recommendation</dt><dd>Establish measurable efficiency metrics, such as travel time and fuel consumption, alongside explicit safety constraints.</dd></div>
       </dl>
     </div>
     <p class="report-link"><a href="https://github.com/Break-Through-Tech/Aerospace-1B-compliance-copilot/blob/main/data/report.md" target="_blank" rel="noopener noreferrer">View Full Report</a></p>
