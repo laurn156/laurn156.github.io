@@ -12,19 +12,25 @@ author_profile: false
       <li>
         <a href="https://github.com/Break-Through-Tech/Aerospace-1B-compliance-copilot" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-github" aria-hidden="true"></i>
-          <span><strong>GitHub Repository</strong><small>Source code and documentation</small></span>
+          <span class="involvement-resource-arrow" aria-hidden="true">↗</span>
+          <strong>GitHub Repository</strong>
         </a>
       </li>
       <li>
-        <span class="involvement-resource-pending">
+        <span class="involvement-resource-pending" title="Coming soon">
           <i class="fas fa-file-alt" aria-hidden="true"></i>
-          <span><strong>Project Overview</strong><small>Methodology, contributions, and results · Coming soon</small></span>
+          <span class="involvement-resource-arrow" aria-hidden="true">↗</span>
+          <strong>Project Overview</strong><span class="sr-only"> (coming soon)</span>
         </span>
       </li>
       <li>
-        <span class="involvement-resource-pending">
-          <i class="fas fa-certificate" aria-hidden="true"></i>
-          <span><strong>eCornell Certificate</strong><small>Machine Learning Foundations · Coming soon</small></span>
+        <span class="involvement-resource-pending" title="Coming soon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="5"/>
+            <path d="m8.5 11.6-1.5 9 5-3 5 3-1.5-9"/>
+          </svg>
+          <span class="involvement-resource-arrow" aria-hidden="true">↗</span>
+          <strong>eCornell Certificate</strong><span class="sr-only"> (coming soon)</span>
         </span>
       </li>
     </ul>
